@@ -13,9 +13,9 @@ const vraag1: Record<string, { tekst: string; opties: { label: string; icon: str
   default: {
     tekst: 'Wat is de situatie?',
     opties: [
-      { label: 'Acuut probleem / schade', icon: 'alert' },
-      { label: 'Probleem dat verergert', icon: 'clock' },
-      { label: 'Renovatie of verbouwing', icon: 'home' },
+      { label: 'Nieuwbouw of nieuwe dekvloer', icon: 'home' },
+      { label: 'Renovatie of bestaande vloer', icon: 'drill' },
+      { label: 'Uitbouw of aanbouw', icon: 'construction' },
       { label: 'Oriënterend advies', icon: 'clipboard' },
     ],
   },
@@ -23,11 +23,11 @@ const vraag1: Record<string, { tekst: string; opties: { label: string; icon: str
 
 const vraag2: Record<string, { tekst: string; opties: { label: string; icon: string }[] }> = {
   default: {
-    tekst: 'Om wat voor woning gaat het?',
+    tekst: 'Voor welk oppervlak is de aanvraag?',
     opties: [
-      { label: 'Eigen huis', icon: 'home' },
-      { label: 'Huurwoning', icon: 'user' },
-      { label: 'Bedrijf / commerciël', icon: 'construction' },
+      { label: 'Hele woning', icon: 'home' },
+      { label: 'Eén of meerdere kamers', icon: 'grid' },
+      { label: 'Bedrijfshal of kantoor', icon: 'user' },
       { label: 'Verenigingsgebouw / VvE', icon: 'list' },
     ],
   },
@@ -58,8 +58,8 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
           <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="w-full flex items-center gap-4 p-4 border-2 border-red-500 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-red-500/20 transition-all text-left group hover:bg-red-50">
             <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-red-100 text-red-600 group-hover:bg-red-200 transition-colors"><Icon name="phone" class="w-5 h-5" /></span>
             <span class="flex-1 min-w-0">
-              <span class="block font-extrabold text-sm text-red-700">24/7 spoed? Bel direct</span>
-              <span class="block text-red-600/80 text-xs">Bij lekkage, gaslucht of acute storing</span>
+              <span class="block font-extrabold text-sm text-red-700">Spoed? Bel direct</span>
+              <span class="block text-red-600/80 text-xs">Direct contact met de specialist</span>
             </span>
             <Icon name="arrowRight" class="w-4 h-4 text-red-400 group-hover:translate-x-0.5 transition-all" />
           </button>
@@ -161,7 +161,7 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
       </div>
 
       <div data-step="vraag2" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-4" data-vraag2-tekst>Om wat voor woning gaat het?</h3>
+        <h3 class="font-extrabold text-lg text-text-dark mb-4" data-vraag2-tekst>Voor welk oppervlak is de aanvraag?</h3>
         <div class="space-y-2.5" data-vraag2-opties>
           {vraag2.default.opties.map((o) => (
             <button type="button" data-choice={o.label} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">

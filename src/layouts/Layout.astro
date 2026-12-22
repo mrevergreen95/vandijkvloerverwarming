@@ -1,5 +1,5 @@
 ---
-import { company, locations } from '@/lib/data';
+import { company } from '@/lib/data';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import ChatWidget from '@/components/ChatWidget.astro';
@@ -19,7 +19,7 @@ interface Props {
 
 const {
   title,
-  description = 'ABC Loodgieter in Heerlen: 24/7 spoedservice voor lekkages, verstoppingen, cv-ketels en badkamers in heel Parkstad. Vakwerk met garantie.',
+  description = 'Dijkhuizen Vloerverwarming in Boxtel: specialist in vloerverwarming aanleggen, infrezen in cementdek en fermacell, installatie op krimpnetten en tackerplaten. Vraag uw offerte aan.',
   keywords = company.defaultKeywords,
   ogImage = '/og-image.webp',
   preloadImage,
@@ -47,7 +47,7 @@ const schemaGraph: Record<string, unknown>[] = [
     name: company.name,
     image: fullOgImage,
     url: company.domain,
-    telephone: '+31612342596',
+    telephone: 'tel:0621169798',
     email: company.email,
     priceRange: '$$',
     address: {
@@ -59,15 +59,18 @@ const schemaGraph: Record<string, unknown>[] = [
       addressCountry: 'NL',
     },
     geo: { '@type': 'GeoCoordinates', latitude: company.geo.lat, longitude: company.geo.lng },
-    areaServed: locations.map((l) => l.name),
+    areaServed: [company.city, company.region],
     openingHoursSpecification: company.openingHours
       .filter((h) => h.hours !== 'Gesloten')
-      .map((h) => ({
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: dayMap[h.day] || h.day,
-        opens: '00:00',
-        closes: '23:59',
-      })),
+      .map((h) => {
+        const [opens, closes] = h.hours.split(' - ');
+        return {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: dayMap[h.day] || h.day,
+          opens,
+          closes,
+        };
+      }),
     sameAs: company.reviewUrl ? [company.reviewUrl] : [],
   },
 ];
@@ -107,7 +110,6 @@ if (faqs && faqs.length > 0) {
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

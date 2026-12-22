@@ -4,9 +4,9 @@ import Layout from '@/layouts/Layout.astro';
 import Icon from '@/components/Icon.astro';
 import '@/styles/globals.css';
 
-const title = `Contact | ${company.name} — Loodgieter Heerlen`;
-const description = `Neem contact op met ${company.name} in Heerlen. Bel ${company.phone}, mail ons of vraag direct een offerte aan. 24/7 bereikbaar voor spoed in heel Parkstad.`;
-const keywords = `contact loodgieter Heerlen, loodgieter bellen Heerlen, offerte loodgieter Parkstad, spoed loodgieter telefoonnummer`;
+const title = `Contact | ${company.name} Boxtel`;
+const description = `Neem contact op met ${company.name} in Boxtel. Bel ${company.phone}, mail ons of vraag direct een offerte aan voor vloerverwarming in heel Noord-Brabant.`;
+const keywords = `contact vloerverwarming Boxtel, offerte vloerverwarming, vloerverwarming specialist Noord-Brabant, vloerverwarming aanleggen contact`;
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
@@ -22,8 +22,8 @@ const breadcrumbs = [
           <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
           Contact
         </span>
-        <h1 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Wij zijn er voor u, <span class="text-brand-primary">24/7</span></h1>
-        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Vragen, advies of direct een afspraak plannen? Bel, mail of stuur een bericht — wij reageren zo snel mogelijk.</p>
+        <h1 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Wij helpen u <span class="text-brand-primary"> graag verder</span></h1>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Vragen, advies of direct een offerte aanvragen? Bel, mail of stuur een bericht — wij reageren zo snel mogelijk.</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-10 max-w-7xl mx-auto pb-24">
@@ -31,7 +31,7 @@ const breadcrumbs = [
           <div class="bg-[#f8fafc] border border-gray-100 rounded-2xl p-6">
             <span class="w-12 h-12 rounded-xl bg-brand-tint text-brand-primary flex items-center justify-center mb-4"><Icon name="phone" class="w-6 h-6" /></span>
             <h2 class="font-extrabold text-lg text-text-dark mb-1">Telefoon</h2>
-            <p class="text-sm text-gray-500 mb-3">Voor spoed en direct contact — dag en nacht bereikbaar.</p>
+            <p class="text-sm text-gray-500 mb-3">Voor vragen en direct contact tijdens openingstijden.</p>
             <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm px-5 py-2.5 rounded-xl flex items-center gap-2 transition-colors">
               <Icon name="phone" class="w-4 h-4" />
               {company.phone}
