@@ -531,7 +531,7 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
           ontvanger_email: company.leadEmail,
           telegram_chat_id: company.telegramChatId || '',
           portal_url: company.portalUrl || ('https://' + company.clientId + '.leadswebdashagency.nl/api/leads'),
-          review_url: company.reviewUrl || (window.location.origin + '/review'),
+          review_url: company.reviewUrl || (window.location.origin + '/'),
           source_url: window.location.href,
           naam: ((state as any).voornaam || (state as any).sc_voornaam || '') + ' ' + ((state as any).achternaam || ''),
           voornaam: (state as any).voornaam || (state as any).sc_voornaam || '',

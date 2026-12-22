@@ -57,21 +57,32 @@ export const specializations = services.map((s) => ({
   desc: s.shortDesc || s.name,
 }));
 
+export const heroImage = {
+  src: '/0437fb25-7787-4b08-9d85-3720ba2ce28f.webp',
+  alt: 'Vloerverwarmingsbuis netjes aangelegd tijdens de voorbereiding van een nieuwe dekvloer',
+  width: 1600,
+  height: 900,
+};
+
 export const galleryImages = [
-  { src: '/gallery-1.webp', alt: 'Vloerverwarmingsleidingen netjes verlegd op een staalnet in een nieuwbouwwoning', width: 800, height: 450 },
-  { src: '/gallery-2.webp', alt: 'Slakkenhuispatroon van vloerverwarming vers gelegd vóór het storten van de dekvloer', width: 800, height: 450 },
-  { src: '/gallery-3.webp', alt: 'Nette aansluiting van verdeler en groepenkast bij een nieuwe vloerverwarmingsinstallatie', width: 800, height: 450 },
-  { src: '/gallery-4.webp', alt: 'Ingefrezen sleuven in een cementdekvloer met opgelegde warmwaterleidingen', width: 800, height: 450 },
-  { src: '/gallery-5.webp', alt: 'Vloerverwarmingsbuis bevestigd op isolatieplaten met tackerkrammen', width: 800, height: 450 },
-  { src: '/gallery-6.webp', alt: 'Afgewerkte dekvloer met verdelerwand, klaar voor oplevering van de vloerverwarming', width: 800, height: 450 },
+  { src: '/0437fb25-7787-4b08-9d85-3720ba2ce28f.webp', alt: 'Vloerverwarmingsbuis netjes aangelegd tijdens de voorbereiding van een nieuwe dekvloer', width: 1600, height: 900 },
+  { src: '/2d6183f7-bc88-4c5c-9ec3-b4a742872f1e.webp', alt: 'Ingefrezen sleuven in een cementdekvloer met opgelegde vloerverwarmingsbuis', width: 1600, height: 900 },
+  { src: '/4817d573-bf0a-4e31-9661-40c29c0397ae.webp', alt: 'Slakkenhuispatroon van vloerverwarming vers gelegd vóór het storten van de dekvloer', width: 1600, height: 900 },
+  { src: '/5a65a4a4-ac25-45a3-919f-c267133595dc.webp', alt: 'Vloerverwarmingsbuis bevestigd op isolatieplaten met tackerkrammen', width: 1600, height: 900 },
+  { src: '/5e0f0093-14e3-401c-b5ac-add623a3cce1.webp', alt: 'Vloerverwarmingsleidingen netjes verlegd op een krimpnet in een nieuwbouwwoning', width: 1600, height: 900 },
+  { src: '/7158dcca-4c0e-4a03-98e6-705125330db1.webp', alt: 'Detail van een aangelegde vloerverwarmingsinstallatie vóór het afwerken van de vloer', width: 1600, height: 900 },
+  { src: '/78234ce8-8e46-4717-a404-1a0df4c8d174.webp', alt: 'Nette aansluiting van verdeler en leidingen bij een nieuwe vloerverwarmingsinstallatie', width: 1600, height: 900 },
+  { src: '/93d85336-0b2d-4750-8fb8-c489ecdbacbb.webp', alt: 'Vloerverwarmingsbuis in gelijkmatig slakkenhuispatroon op een staalnet', width: 1600, height: 900 },
+  { src: '/9613ebed-9a09-4769-a6ab-35aee2890cd0.webp', alt: 'Afgewerkte dekvloer met vloerverwarming, klaar voor oplevering', width: 1600, height: 900 },
+  { src: '/9b063b5c-1f13-456c-8852-478c5e760ece.webp', alt: 'Frezen van sleuven in een bestaande dekvloer met minimale opbouwhoogte', width: 1600, height: 900 },
+  { src: '/a37d2512-83c8-410e-bfdf-41c5b91d7ea4.webp', alt: 'Groepenverdeling en leidingwerk van een vloerverwarmingsinstallatie in aanleg', width: 1600, height: 900 },
+  { src: '/fd20144a-5720-45b5-b8bf-82105f2bbe1b.webp', alt: 'Vloerverwarmingsbuis op isolatie, klaar voor het storten van een nieuwe dekvloer', width: 1600, height: 900 },
 ];
 
 export interface BlogPost {
   slug: string;
   title: string;
   description: string;
-  image: string;
-  imageAlt: string;
   date: string;
   author: string;
   keywords: string;
@@ -85,8 +96,6 @@ export const blogPosts: BlogPost[] = [
     slug: 'vloerverwarming-infrezen-of-nieuwe-dekvloer',
     title: 'Vloerverwarming infrezen of een nieuwe dekvloer?',
     description: 'Infrezen in uw bestaande dekvloer of opnieuw storten? Zo kiest u de juiste aanlegmethode voor vloerverwarming, met gevolgen voor opbouwhoogte en warmtekarakter.',
-    image: '/blog-cv-onderhoud-hero.webp',
-    imageAlt: 'Vloerverwarmingsbuis die wordt ingefrezen in een cementdekvloer',
     date: '2025-01-14',
     author: 'Dijkhuizen Vloerverwarming',
     keywords: 'vloerverwarming infrezen, infrezen cementdek, vloerverwarming bestaande vloer, dekvloer vervangen',
@@ -147,8 +156,6 @@ export const blogPosts: BlogPost[] = [
     slug: 'kosten-vloerverwarming-per-m2',
     title: 'Wat kost vloerverwarming per m² (en waarom offers verschillen)',
     description: 'Waarom verschilt de prijs van vloerverwarming per vierkante meter zoveel? Alles over aanlegmethode, oppervlakte, isolatie en waarom een doorgerekend legplan geld bespaart.',
-    image: '/blog-lekkage-opsporen-hero.webp',
-    imageAlt: 'Vloerverwarmingsbuis in slakkenhuispatroon op een krimpnet in nieuwbouw',
     date: '2025-02-04',
     author: 'Dijkhuizen Vloerverwarming',
     keywords: 'kosten vloerverwarming, prijs vloerverwarming per m2, vloerverwarming offerte, legplan kosten',
@@ -202,8 +209,6 @@ export const blogPosts: BlogPost[] = [
     slug: 'vloerverwarming-klaar-voor-de-winter',
     title: 'Vloerverwarming klaar voor de winter: 7 checks vóór het koud wordt',
     description: 'Zo heeft u elke winter een warme vloer: 7 praktische checks voor uw vloerverwarming, van druk en verdeler tot inregeling en onderhoud. Zo ontloopt u koude zones.',
-    image: '/blog-verstoppingen-voorkomen-hero.webp',
-    imageAlt: 'Vloerverwarmingsverdeler met groepen en thermostatische regelknoppen',
     date: '2025-02-25',
     author: 'Dijkhuizen Vloerverwarming',
     keywords: 'vloerverwarming winter, vloerverwarming inregelen, onderhoud vloerverwarming, koude zones vloerverwarming',

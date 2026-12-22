@@ -24,14 +24,10 @@ const breadcrumbs = [
 const faqs = post.faqs;
 ---
 
-<Layout title={title} description={description} keywords={post.keywords} ogImage={post.image} preloadImage={post.image} breadcrumbs={breadcrumbs} faqs={faqs}>
+<Layout title={title} description={description} keywords={post.keywords} breadcrumbs={breadcrumbs} faqs={faqs}>
   <article>
-    <section class="relative py-20 lg:py-28 overflow-hidden">
-      <div class="absolute inset-0">
-        <img src={post.image} alt={post.imageAlt} width="1920" height="1080" fetchpriority="high" decoding="async" class="w-full h-full object-cover" />
-        <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(11,34,57,0.88) 0%, rgba(11,34,57,0.72) 100%);"></div>
-      </div>
-      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <section class="py-20 lg:py-28 bg-brand-dark">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <nav class="flex items-center justify-center gap-2 text-xs text-gray-300 mb-6" aria-label="Kruimelpad">
           <a href="/" class="hover:text-white transition-colors">Home</a>
           <span>/</span>
@@ -108,8 +104,7 @@ const faqs = post.faqs;
         <h2 class="font-extrabold text-2xl lg:text-3xl text-text-dark mb-8 text-center">Lees ook</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {related.map((p) => (
-            <a href={`/blog/${p.slug}`} class="group flex flex-col h-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 no-underline">
-              <img src={p.image} alt={p.imageAlt} width="760" height="415" loading="lazy" decoding="async" class="w-full h-40 object-cover" />
+            <a href={`/blog/${p.slug}`} class="group flex flex-col h-full rounded-2xl border border-slate-200/80 bg-white shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 no-underline">
               <div class="p-5">
                 <h3 class="font-extrabold text-base text-text-dark group-hover:text-brand-primary transition-colors leading-snug">{p.title}</h3>
                 <span class="inline-flex items-center gap-2 font-bold text-sm text-brand-primary mt-3">

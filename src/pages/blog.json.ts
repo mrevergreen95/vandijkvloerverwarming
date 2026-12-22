@@ -6,7 +6,6 @@ export async function GET() {
       slug: p.slug,
       title: p.title,
       description: p.description,
-      image: p.image,
       date: p.date,
       url: `/blog/${p.slug}`,
     }))

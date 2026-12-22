@@ -180,7 +180,7 @@ const breadcrumbs = [
         ontvanger_email: companyData.leadEmail,
         telegram_chat_id: companyData.telegramChatId || '',
         portal_url: companyData.portalUrl,
-        review_url: companyData.reviewUrl || (window.location.origin + '/review'),
+        review_url: companyData.reviewUrl || (window.location.origin + '/'),
         source_url: window.location.href,
         naam: ((data.voornaam || '') + ' ' + (data.achternaam || '')).trim(),
         voornaam: data.voornaam || '',

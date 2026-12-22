@@ -4,7 +4,7 @@ import { company, services, blogPosts } from '@/lib/data';
 export const GET: APIRoute = async () => {
   const lastmod = new Date().toISOString().split('T')[0];
 
-  const staticPages = ['/', '/over-ons', '/contact', '/privacy', '/algemene-voorwaarden', '/review'];
+  const staticPages = ['/', '/over-ons', '/contact', '/privacy', '/algemene-voorwaarden'];
   const servicePages = services.map((s) => `/diensten/${s.slug}`);
   const blogPages = blogPosts.map((p) => `/blog/${p.slug}`);
 
