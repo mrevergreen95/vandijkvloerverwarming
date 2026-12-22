@@ -1,0 +1,166 @@
+---
+import { company } from '@/lib/data';
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import '@/styles/globals.css';
+
+const title = 'Schrijf een review | Dijkhuizen Vloerverwarming';
+const description = 'Deel uw ervaring met Dijkhuizen Vloerverwarming. Uw beoordeling helpt anderen in Boxtel en Noord-Brabant een goede vloerverwarmingsspecialist te kiezen.';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Review', href: '/review' },
+];
+---
+
+<Layout title={title} description={description} keywords="review vloerverwarming, ervaringen vloerverwarming Boxtel, beoordeling Dijkhuizen Vloerverwarming" breadcrumbs={breadcrumbs}>
+  <section class="py-16 lg:py-24 bg-[#f8fafc] min-h-[70vh]">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-7 sm:p-10">
+        <div class="flex justify-center mb-6">
+          <span class="bg-white rounded-xl inline-block shadow-sm" style="padding: 12px 16px;">
+            <img src={company.logo} alt={company.name} width="180" height="84" class="h-14 w-auto object-contain" />
+          </span>
+        </div>
+
+        <div id="review-intro" class="text-center">
+          <h1 class="font-extrabold text-2xl lg:text-3xl text-text-dark mb-3">Hoe tevreden bent u?</h1>
+          <p class="text-gray-500 text-sm sm:text-base leading-relaxed mb-8">Uw ervaring helpt ons beter te worden en helpt anderen een goede keuze te maken. Het invullen duurt minder dan een minuut.</p>
+
+          <div class="flex items-center justify-center gap-2 mb-2" id="review-stars">
+            {[1, 2, 3, 4, 5].map((v) => (
+              <button type="button" data-star={v} class="star-btn p-1.5 rounded-lg hover:scale-110 transition-transform" aria-label={`${v} ster${v > 1 ? 'ren' : ''} geven`}>
+                <Icon name="star" class="w-9 h-9 text-gray-300 transition-colors" />
+              </button>
+            ))}
+          </div>
+          <p id="review-star-label" class="text-xs font-bold text-gray-400 h-5 mb-6"></p>
+
+          <form id="review-form" class="text-left space-y-3">
+            <div class="lf-field">
+              <input placeholder=" " class="lf-input" type="text" name="rv_voornaam" autocomplete="given-name" required />
+              <label class="lf-label">Voornaam</label>
+            </div>
+            <div class="lf-field">
+              <input placeholder=" " class="lf-input" type="tel" name="rv_telefoon" autocomplete="tel" required />
+              <label class="lf-label">Telefoonnummer</label>
+            </div>
+            <div class="lf-field">
+              <textarea placeholder=" " class="lf-input" name="rv_omschrijving" rows="4" required></textarea>
+              <label class="lf-label">Uw ervaring</label>
+            </div>
+            <p id="review-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-lg p-3"></p>
+            <button type="submit" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+              <Icon name="send" class="w-4 h-4" />
+              Review versturen
+            </button>
+            <p class="text-[11px] text-gray-400 leading-relaxed text-center">Wij benaderen u nooit ter verificatie van uw review. Uw gegevens worden alleen gebruikt om uw beoordeling te verwerken.</p>
+          </form>
+        </div>
+
+        <div id="review-thanks" class="hidden text-center py-6">
+          <div class="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-4">
+            <Icon name="check" class="w-8 h-8" />
+          </div>
+          <h2 class="font-extrabold text-xl text-text-dark mb-2">Hartelijk dank voor uw review!</h2>
+          <p class="text-sm text-gray-500 mb-6">Wij waarderen uw feedback enorm en nemen zo nodig contact met u op.</p>
+          <a href="/" class="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm px-6 py-3 rounded-xl transition-colors no-underline">
+            Terug naar de homepage
+            <Icon name="arrowRight" class="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const starLabels: Record<number, string> = {
+    1: 'Jammer — wij willen graag weten wat beter kan',
+    2: 'Er is ruimte voor verbetering',
+    3: 'Prima, maar het kan beter',
+    4: 'Tevreden over ons werk',
+    5: 'Uitstekend — precies wat u verwacht',
+  };
+
+  const starButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('#review-stars .star-btn'));
+  const starLabel = document.getElementById('review-star-label');
+  const errorEl = document.getElementById('review-error');
+  const form = document.getElementById('review-form') as HTMLFormElement | null;
+  let selected = 0;
+
+  function paint(value: number) {
+    starButtons.forEach((btn, i) => {
+      const svg = btn.querySelector('svg');
+      if (svg) svg.classList.toggle('text-amber-400', i < value);
+      if (svg) svg.classList.toggle('text-gray-300', i >= value);
+    });
+  }
+
+  starButtons.forEach((btn, i) => {
+    btn.addEventListener('mouseenter', () => paint(i + 1));
+    btn.addEventListener('mouseleave', () => paint(selected));
+    btn.addEventListener('click', () => {
+      selected = i + 1;
+      paint(selected);
+      if (starLabel) starLabel.textContent = starLabels[selected];
+      if (starLabel) starLabel.classList.remove('text-gray-400');
+      if (starLabel) starLabel.classList.add('text-brand-primary');
+    });
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!errorEl) return;
+    errorEl.classList.add('hidden');
+    if (!selected) {
+      errorEl.textContent = 'Kies eerst een aantal sterren.';
+      errorEl.classList.remove('hidden');
+      return;
+    }
+    const fd = new FormData(form);
+    const voornaam = String(fd.get('rv_voornaam') || '').trim();
+    const telefoon = String(fd.get('rv_telefoon') || '').trim();
+    const omschrijving = String(fd.get('rv_omschrijving') || '').trim();
+    if (voornaam.length < 2 || telefoon.replace(/\D/g, '').length < 10 || omschrijving.length < 5) {
+      errorEl.textContent = 'Vul uw naam, een geldig telefoonnummer en uw ervaring in.';
+      errorEl.classList.remove('hidden');
+      return;
+    }
+
+    const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    btn.disabled = true;
+    try {
+      const res = await fetch(company.webhook, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lead_id: 'review_' + Date.now(),
+          submitted_at: new Date().toISOString(),
+          lead_type: 'review',
+          client_id: company.clientId,
+          bedrijfsnaam: company.name,
+          ontvanger_email: company.leadEmail,
+          telegram_chat_id: company.telegramChatId || '',
+          portal_url: company.portalUrl,
+          source_url: window.location.href,
+          naam: voornaam,
+          voornaam,
+          telefoon,
+          telefoonnummer: telefoon,
+          omschrijving,
+          review_score: selected,
+          review_tekst: omschrijving,
+          fax_number: '',
+        }),
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      document.getElementById('review-intro')?.classList.add('hidden');
+      document.getElementById('review-thanks')?.classList.remove('hidden');
+    } catch {
+      btn.disabled = false;
+      errorEl.textContent = 'Versturen mislukt door een netwerkfout. Probeer het later opnieuw of bel ons direct.';
+      errorEl.classList.remove('hidden');
+    }
+  });
+</script>

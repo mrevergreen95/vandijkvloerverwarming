@@ -1,13 +1,14 @@
 import type { APIRoute } from 'astro';
-import { company, services } from '@/lib/data';
+import { company, services, blogPosts } from '@/lib/data';
 
 export const GET: APIRoute = async () => {
   const lastmod = new Date().toISOString().split('T')[0];
 
-  const staticPages = ['/', '/over-ons', '/contact', '/privacy', '/algemene-voorwaarden'];
+  const staticPages = ['/', '/over-ons', '/contact', '/privacy', '/algemene-voorwaarden', '/review'];
   const servicePages = services.map((s) => `/diensten/${s.slug}`);
+  const blogPages = blogPosts.map((p) => `/blog/${p.slug}`);
 
-  const all = [...staticPages, ...servicePages];
+  const all = [...staticPages, ...servicePages, ...blogPages];
 
   const urls = all
     .map((path) => {

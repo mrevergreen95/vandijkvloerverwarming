@@ -1,0 +1,126 @@
+---
+import { company, blogPosts } from '@/lib/data';
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import '@/styles/globals.css';
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const formatDate = (iso: string) => new Date(iso).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const title = `${post.title.slice(0, 44)} | ${company.name}`;
+const description = post.description;
+const related = blogPosts.filter((p) => p.slug !== post.slug);
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Kennisbank', href: '/#blog' },
+  { name: post.title, href: `/blog/${post.slug}` },
+];
+
+const faqs = post.faqs;
+---
+
+<Layout title={title} description={description} keywords={post.keywords} ogImage={post.image} preloadImage={post.image} breadcrumbs={breadcrumbs} faqs={faqs}>
+  <article>
+    <section class="relative py-20 lg:py-28 overflow-hidden">
+      <div class="absolute inset-0">
+        <img src={post.image} alt={post.imageAlt} width="1920" height="1080" fetchpriority="high" decoding="async" class="w-full h-full object-cover" />
+        <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(11,34,57,0.88) 0%, rgba(11,34,57,0.72) 100%);"></div>
+      </div>
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <nav class="flex items-center justify-center gap-2 text-xs text-gray-300 mb-6" aria-label="Kruimelpad">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <span>/</span>
+          <span class="text-gray-400">Kennisbank</span>
+        </nav>
+        <h1 class="font-extrabold text-3xl lg:text-5xl text-white leading-[1.15] tracking-tight mb-5">{post.title}</h1>
+        <p class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-gray-300">
+          <span class="flex items-center gap-1.5"><Icon name="calendar" class="w-4 h-4" /> {formatDate(post.date)}</span>
+          <span class="flex items-center gap-1.5"><Icon name="clock" class="w-4 h-4" /> {post.readingTime}</span>
+          <span class="flex items-center gap-1.5"><Icon name="user" class="w-4 h-4" /> {post.author}</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-20 bg-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="prose prose-slate max-w-none">
+          {post.content.map((section) => (
+            <section class="mb-10">
+              <h2 class="font-extrabold text-2xl lg:text-3xl text-text-dark mb-4">{section.heading}</h2>
+              {section.paragraphs.map((p) => <p class="text-gray-600 leading-relaxed mb-4">{p}</p>)}
+              {section.bullets && (
+                <ul class="mt-4 space-y-2.5">
+                  {section.bullets.map((b) => (
+                    <li class="flex items-start gap-2.5 text-gray-600">
+                      <span class="w-5 h-5 rounded-full bg-brand-tint text-brand-primary flex items-center justify-center shrink-0 mt-0.5"><Icon name="check" class="w-3 h-3" /></span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+        </div>
+
+        <aside class="mt-12 p-7 rounded-2xl bg-brand-tint border border-brand-primary/20">
+          <h2 class="font-extrabold text-xl text-text-dark mb-2">Hulp nodig met uw vloerverwarming?</h2>
+          <p class="text-sm text-gray-600 mb-5">Vraag vandaag een vrijblijvende offerte aan — wij denken graag met u mee over de beste aanlegmethode voor uw vloer.</p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="/#lead-form" class="bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm px-6 py-3 rounded-xl inline-flex items-center justify-center gap-2 transition-colors no-underline">
+              <Icon name="clipboard" class="w-4 h-4" />
+              Offerte aanvragen
+            </a>
+            <a href={company.phoneLink} class="bg-white hover:bg-gray-50 border border-brand-primary/30 text-brand-primary font-bold text-sm px-6 py-3 rounded-xl inline-flex items-center justify-center gap-2 transition-colors no-underline">
+              <Icon name="phone" class="w-4 h-4" />
+              Bel {company.phone}
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-20 bg-[#f8fafc]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 text-center">
+          <h2 class="font-extrabold text-2xl lg:text-3xl text-text-dark">Veelgestelde vragen</h2>
+        </div>
+        <div class="max-w-3xl mx-auto space-y-3">
+          {post.faqs.map((f) => (
+            <details class="group bg-white rounded-xl border border-slate-200/80 overflow-hidden">
+              <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer font-bold text-sm text-text-dark">
+                {f.question}
+                <Icon name="chevronDown" class="w-4 h-4 text-brand-primary shrink-0 transition-transform group-open:rotate-180" />
+              </summary>
+              <p class="px-5 pb-5 text-sm text-gray-600 leading-relaxed">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-extrabold text-2xl lg:text-3xl text-text-dark mb-8 text-center">Lees ook</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          {related.map((p) => (
+            <a href={`/blog/${p.slug}`} class="group flex flex-col h-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 no-underline">
+              <img src={p.image} alt={p.imageAlt} width="760" height="415" loading="lazy" decoding="async" class="w-full h-40 object-cover" />
+              <div class="p-5">
+                <h3 class="font-extrabold text-base text-text-dark group-hover:text-brand-primary transition-colors leading-snug">{p.title}</h3>
+                <span class="inline-flex items-center gap-2 font-bold text-sm text-brand-primary mt-3">
+                  Lees artikel
+                  <Icon name="arrowRight" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>

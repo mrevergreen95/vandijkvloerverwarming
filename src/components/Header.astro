@@ -7,9 +7,8 @@ import '@/styles/globals.css';
 <header class="relative z-50 bg-white border-b border-gray-100">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-20">
-      <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label={company.name}>
-        <span class="w-11 h-11 rounded-xl bg-brand-primary text-white flex items-center justify-center font-extrabold text-lg shadow-sm">DV</span>
-        <span class="font-extrabold text-xl text-text-dark tracking-tight">Dijkhuizen <span class="text-brand-primary">Vloerverwarming</span></span>
+      <a href="/" class="flex items-center shrink-0" aria-label={company.name}>
+        <img src={company.logo} alt={company.name} width="160" height="75" class="h-12 w-auto object-contain" />
       </a>
 
       <nav class="hidden lg:flex items-center gap-1" aria-label="Hoofdnavigatie">
